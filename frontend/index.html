@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PharmaTrack | Batch Intelligence</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">✚</div><div><h2>PharmaTrack</h2><small>BATCH INTELLIGENCE</small></div></div>
+    <p class="nav-label">WORKSPACE</p>
+    <nav>
+      <button class="nav-link active" data-page="overview">▦ <span>Overview</span></button>
+      <button class="nav-link" data-page="batches">▣ <span>Batch Registry</span></button>
+      <button class="nav-link" data-page="quality">✓ <span>Quality Control</span></button>
+      <button class="nav-link" data-page="inventory">▤ <span>Inventory</span></button>
+      <button class="nav-link" data-page="distribution">⇢ <span>Distribution</span></button>
+      <button class="nav-link" data-page="reports">▥ <span>Reports</span></button>
+    </nav>
+    <div class="sidebar-bottom"><div class="system"><span class="dot"></span><div>System operational<small>PharmaTrack v1.0</small></div></div><div class="admin"><div class="avatar">A</div><div><b>Administrator</b><small>Operations Manager</small></div></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div><p class="eyebrow">WORKSPACE / <span id="crumb">OVERVIEW</span></p><h1 id="page-title">Good day, Administrator ✦</h1><p class="subtitle" id="page-subtitle">Here's what's happening with your pharmaceutical batches.</p></div><div class="top-actions"><span class="live"><i></i> LIVE DATA</span><button class="primary" id="quick-add">+ New Batch</button></div></header>
+
+    <section class="page active" id="overview">
+      <div class="section-heading"><div><p class="eyebrow">LIVE OVERVIEW</p><h2>Operations at a glance</h2></div></div>
+      <div class="stats">
+        <article class="stat dark"><span>Total batches</span><strong id="total">0</strong><small>Registered in the system</small></article>
+        <article class="stat"><span>Quality passed</span><strong id="passed">0</strong><small>Approved batches</small></article>
+        <article class="stat"><span>Needs attention</span><strong id="attention">0</strong><small>Failed or pending batches</small></article>
+        <article class="stat"><span>Units distributed</span><strong id="distributed">0</strong><small>Total units dispatched</small></article>
+      </div>
+      <div class="overview-grid">
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow">INVENTORY HEALTH</p><h3>Batch status</h3></div><span class="pill">Current</span></div><div class="chart-area"><div class="donut" id="donut"><div><b id="donut-total">0</b><small>Total batches</small></div></div><div class="legend"><p><i class="green"></i> Passed <b id="legend-passed">0</b></p><p><i class="yellow"></i> Pending <b id="legend-pending">0</b></p><p><i class="red"></i> Failed <b id="legend-failed">0</b></p></div></div></article>
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow">SMART MONITORING</p><h3>Attention required</h3></div><span class="warning">!</span></div><div class="alert-row"><span class="alert-icon">⌛</span><div><b>Expiry watch</b><small id="expiry-alert">Check batch expiry dates regularly.</small></div></div><div class="alert-row"><span class="alert-icon">▤</span><div><b>Quality and stock</b><small id="quality-alert">No batches need quality attention.</small></div></div><button class="text-button" data-goto="quality">View quality control →</button></article>
+      </div>
+    </section>
+
+    <section class="page" id="batches">
+      <div class="section-heading"><div><p class="eyebrow">BATCH OPERATIONS</p><h2>Batch registry</h2><p class="subtitle">Register, search and manage pharmaceutical batches.</p></div><button class="primary" id="add-batch">+ Add batch</button></div>
+      <article class="panel table-panel"><div class="filters"><input id="search" placeholder="⌕  Search batch ID or medicine..."><select id="status-filter"><option value="">All statuses</option><option>Passed</option><option>Pending</option><option>Failed</option></select><select id="expiry-filter"><option value="">All expiry dates</option><option value="soon">Expiring within 30 days</option><option value="expired">Expired</option></select></div><div class="table-wrap"><table><thead><tr><th>BATCH DETAILS</th><th>QUANTITY</th><th>EXPIRY DATE</th><th>QUALITY</th><th>HEALTH</th><th>ACTION</th></tr></thead><tbody id="batch-rows"></tbody></table></div><small id="batch-count" class="muted">Showing 0 batches</small></article>
+    </section>
+
+    <section class="page" id="quality">
+      <div class="section-heading"><div><p class="eyebrow">QUALITY ASSURANCE</p><h2>Quality control</h2><p class="subtitle">Inspect batches before they are approved for distribution.</p></div></div>
+      <article class="panel"><div class="notice">✓ <div><b>Quality gate enabled</b><small>Only batches marked Passed can be distributed.</small></div></div><div class="form-grid"><label>Choose batch<select id="quality-batch"></select></label><label>Inspection result<select id="quality-status"><option>Passed</option><option>Failed</option><option>Pending</option></select></label></div><button class="primary" id="save-quality">Update inspection</button></article>
+      <article class="panel"><h3>Inspection records</h3><div class="table-wrap"><table><thead><tr><th>BATCH</th><th>MEDICINE</th><th>QUALITY STATUS</th><th>AVAILABLE UNITS</th></tr></thead><tbody id="quality-rows"></tbody></table></div></article>
+    </section>
+
+    <section class="page" id="inventory">
+      <div class="section-heading"><div><p class="eyebrow">STOCK MANAGEMENT</p><h2>Inventory</h2><p class="subtitle">Monitor available quantities and expiry dates.</p></div></div>
+      <article class="panel"><div class="table-wrap"><table><thead><tr><th>MEDICINE</th><th>BATCH</th><th>TOTAL UNITS</th><th>AVAILABLE</th><th>EXPIRY DATE</th><th>HEALTH</th></tr></thead><tbody id="inventory-rows"></tbody></table></div></article>
+    </section>
+
+    <section class="page" id="distribution">
+      <div class="section-heading"><div><p class="eyebrow">SUPPLY CHAIN</p><h2>Distribution centre</h2><p class="subtitle">Dispatch approved stock and maintain distribution history.</p></div></div>
+      <article class="panel"><div class="form-grid"><label>Approved batch<select id="distribution-batch"></select></label><label>Quantity to distribute<input id="distribution-units" type="number" min="1" placeholder="Enter units"></label></div><label>Destination / Distributor<input id="destination" placeholder="Enter destination name"></label><button class="primary" id="confirm-distribution">Confirm distribution →</button></article>
+      <article class="panel"><div class="panel-head"><h3>Recent distribution history</h3><span class="pill">Latest records</span></div><div class="table-wrap"><table><thead><tr><th>DATE</th><th>BATCH</th><th>DESTINATION</th><th>UNITS</th></tr></thead><tbody id="distribution-rows"></tbody></table></div></article>
+    </section>
+
+    <section class="page" id="reports">
+      <div class="section-heading"><div><p class="eyebrow">DATA & ANALYTICS</p><h2>Reports centre</h2><p class="subtitle">Export batch and distribution records for review.</p></div></div>
+      <article class="panel report-card"><div><div class="report-icon">▥</div><h3>Batch activity report</h3><p class="subtitle">Download batch details, inspection results, stock and distribution quantities as a CSV file.</p></div><button class="primary" id="export-csv">↓ Export CSV</button></article>
+    </section>
+    <footer>PharmaTrack © 2026 <span>Every batch. Every check. Every step.</span></footer>
+  </main>
+
+  <dialog id="batch-dialog"><form id="batch-form"><div class="dialog-head"><div><p class="eyebrow">BATCH REGISTRATION</p><h2>Add new batch</h2></div><button type="button" class="close" id="close-dialog">×</button></div><div class="form-grid"><label>Batch ID<input name="batch_code" required placeholder="e.g. PT2026-004"></label><label>Medicine name<input name="medicine" required placeholder="e.g. Paracetamol"></label><label>Manufacture date<input name="manufacture_date" type="date" required></label><label>Expiry date<input name="expiry_date" type="date" required></label><label>Quantity (units)<input name="quantity" type="number" min="1" required placeholder="e.g. 500"></label><label>Supplier<input name="supplier" required placeholder="Supplier name"></label></div><div class="dialog-actions"><button type="button" class="secondary" id="cancel-dialog">Cancel</button><button class="primary" type="submit">Register batch</button></div></form></dialog>
+  <div id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
